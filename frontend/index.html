@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Katha Studio Mobile</title>
+    <!-- Google Fonts for cinematic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">Katha Studio</div>
+            <div class="status-indicator">
+                <span class="pulse"></span>
+                <span id="connection-status">Connecting...</span>
+            </div>
+            <div class="tools">
+                <button id="btn-live" class="tool-btn" title="Start Live Audio Session" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #EF4444; color: #EF4444;">🎙️ Go Live</button>
+                <button id="btn-lang" class="tool-btn" title="Language">EN</button>
+                <button id="btn-offline" class="tool-btn" title="Offline Mode">Cloud</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Left Side: Story Narration -->
+            <section class="story-section">
+                <div id="story-history" class="story-history">
+                    <!-- Story content will be injected here -->
+                </div>
+            </section>
+
+            <!-- Right Side: Visual Canvas -->
+            <section class="canvas-section">
+                <div class="canvas-header">
+                    <h3>Scene Composition</h3>
+                    <div class="canvas-actions">
+                        <button id="btn-animate" class="action-btn animate-btn" disabled>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                            </svg>
+                            Animate
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="visual-canvas" class="visual-canvas">
+                    <!-- Initial placeholder -->
+                    <div class="placeholder">
+                        <p>Speak to generate scenes</p>
+                    </div>
+                    <!-- Images and Videos will be injected here -->
+                </div>
+                
+                <!-- Agent Pushback Toast -->
+                <div id="agent-toast" class="agent-toast hidden">
+                    <div class="toast-icon">✨</div>
+                    <div class="toast-content">
+                        <strong>Director Agent</strong>
+                        <p id="toast-message">A close-up would tell this story better.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom: Input Area -->
+        <footer class="input-area">
+            <div class="input-container">
+                <button id="btn-voice" class="voice-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM10.8 5C10.8 4.34 11.34 3.8 12 3.8C12.66 3.8 13.2 4.34 13.2 5V11C13.2 11.66 12.66 12.2 12 12.2C11.34 12.2 10.8 11.66 10.8 11V5ZM19 11C19 14.87 15.87 18 12 18C8.13 18 5 14.87 5 11H3C3 15.53 6.39 19.29 10.8 19.83V23H13.2V19.83C17.61 19.29 21 15.53 21 11H19Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <div class="text-input-wrapper">
+                    <input type="text" id="text-input" placeholder="Talk to the story director... (or type here)">
+                    <button id="btn-send" class="send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

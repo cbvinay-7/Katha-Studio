@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+.expo/
+node_modules/
+katha_offline_state.json
